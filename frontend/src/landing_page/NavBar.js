@@ -49,7 +49,7 @@ function Navbar() {
               </li>
               <li className="nav-item">
                 <Link class="nav-link active" aria-curren="page" >
-                  <i class="fa fa-bars" aria-hidden="true"></i>
+                  {/* <i class="fa fa-bars" aria-hidden="true"></i> */}
                 </Link>
               </li>
             </ul>

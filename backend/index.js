@@ -5,11 +5,11 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 
-const authRoute = require("./Routes/AuthRoute");
-
+;
 const { HoldingsModel } = require("./model/HoldingModel");
 const { PositionsModel } = require("./model/PositionsModel");
 const { OrdersModel } = require("./model/OrdersModel");
+const firebaseAuthRoute=require("./Routes/FirebaseAuthRoute");
 
 const PORT = process.env.PORT || 3002;
 const uri = process.env.MONGO_URL;
@@ -19,14 +19,17 @@ const app = express();
 // Middleware
 app.use(
   cors({
-    origin: "http://localhost:3000",
+      origin:[
+        "http://localhost:3000",
+        "http://localhost:3001",
+      ],
     credentials: true,
   })
 );
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
-
+app.use("/auth",firebaseAuthRoute)
 mongoose
   .connect(uri)
   .then(() => {
@@ -95,5 +98,5 @@ app.post("/newOrder", async (req, res) => {
   }
 });
 
-// Authentication
-app.use("/", authRoute);
+
+

@@ -11,9 +11,11 @@ import PricingPage from './landing_page/pricing/PricePage';
 import SupportPage from './landing_page/supports/SupportPage';
 import Navbar from './landing_page/NavBar';
 import Footer from './landing_page/Footer';
+import { AuthProvider } from './context/AuthContext';
 import NotFoundPage from './landing_page/NotFound';
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
+  <AuthProvider>
   <BrowserRouter>
   <Navbar/>
   <Routes>
@@ -29,5 +31,6 @@ root.render(
   </Routes>
   <Footer/>
   </BrowserRouter>
+  </AuthProvider>
 );
 
